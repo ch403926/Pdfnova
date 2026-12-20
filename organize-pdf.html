@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Organize PDF Pages Online Free | PDFNova</title>
+  <meta name="description" content="Organize PDF pages online for free with PDFNova. Rearrange, move and reorder PDF pages easily to create a well-organized document.">
+
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="/" class="logo">
+      <img src="/favicon.png" alt="PDFNova Logo" width="42" height="42">
+      <span>PDFNova</span>
+    </a>
+    <a href="/">Home</a>
+  </header>
+
+  <main class="tool-page">
+    <h1>Organize PDF Pages</h1>
+    <p>Change the order of your PDF pages by entering the new page sequence.</p>
+
+    <input type="file" id="pdfFile" accept=".pdf,application/pdf">
+
+    <label for="pageOrder">New page order:</label>
+    <input
+      type="text"
+      id="pageOrder"
+      placeholder="Example: 3,1,2,4"
+      style="display:block; width:100%; max-width:400px; padding:12px; margin:12px 0;"
+    >
+
+    <p>Enter page numbers separated by commas. Include every page once.</p>
+
+    <button id="organizeButton">Organize PDF</button>
+
+    <p id="status" role="status"></p>
+  </main>
+
+  <footer>
+    <p>© 2026 PDFNova. All rights reserved.</p>
+    <a href="/">Home</a>
+  </footer>
+
+  <script>
+    const fileInput = document.getElementById("pdfFile");
+    const orderInput = document.getElementById("pageOrder");
+    const button = document.getElementById("organizeButton");
+    const status = document.getElementById("status");
+
+    button.addEventListener("click", async () => {
+      const file = fileInput.files[0];
+      const orderText = orderInput.value.trim();
+
+      if (!file) {
+        status.textContent = "Please select a PDF file first.";
+        return;
+      }
+
+      if (!orderText) {
+        status.textContent = "Please enter the new page order.";
+        return;
+      }
+
+      try {
+        button.disabled = true;
+        status.textContent = "Organizing PDF pages...";
+
+        const bytes = await file.arrayBuffer();
+        const sourcePdf = await PDFLib.PDFDocument.load(bytes);
+        const totalPages = sourcePdf.getPageCount();
+
+        const order = orderText.split(",").map(value => {
+          const number = Number(value.trim());
+
+          if (!Number.isInteger(number)) {
+            throw new Error("Invalid page number.");
+          }
+
+          return number;
+        });
+
+        if (
+          order.length !== totalPages ||
+          order.some(number => number < 1 || number > totalPages) ||
+          new Set(order).size !== totalPages
+        ) {
+          throw new Error(
+            "Enter every page number once, from 1 to " + totalPages + "."
+          );
+        }
+
+        const newPdf = await PDFLib.PDFDocument.create();
+
+        const copiedPages = await newPdf.copyPages(
+          sourcePdf,
+          order.map(number => number - 1)
+        );
+
+        copiedPages.forEach(page => newPdf.addPage(page));
+
+        const result = await newPdf.save();
+        const blob = new Blob([result], {
+          type: "application/pdf"
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "PDFNova-Organized.pdf";
+        link.click();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        status.textContent = "Success! Your organized PDF has been downloaded.";
+
+      } catch (error) {
+        status.textContent = error.message || "Could not organize this PDF.";
+        console.error(error);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
