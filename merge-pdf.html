@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Merge PDF Files Online Free | PDFNova</title>
+  <meta name="description" content="Merge multiple PDF files into one document online for free with PDFNova. Upload, combine and download your PDF files easily.">
+
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .merge-container {
+      max-width: 760px;
+      margin: 55px auto;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .merge-box {
+      background: #fff;
+      border: 2px dashed #2563eb;
+      border-radius: 18px;
+      padding: 40px 20px;
+      margin: 25px 0;
+    }
+    .merge-box input {
+      display: block;
+      margin: 20px auto;
+      max-width: 100%;
+    }
+    .merge-button {
+      background: #2563eb;
+      color: white;
+      border: 0;
+      padding: 14px 28px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 8px;
+    }
+    .merge-button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+    #status {
+      margin: 20px 0;
+      font-weight: 600;
+    }
+    .home-link {
+      display: inline-block;
+      margin-bottom: 25px;
+      color: #2563eb;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">
+      <img src="/favicon.png" alt="PDFNova" width="42" height="42">
+      <span>PDFNova</span>
+    </a>
+    <nav class="main-nav">
+      <a href="/">Home</a>
+    </nav>
+  </div>
+</header>
+
+<main class="merge-container">
+  <a href="/" class="home-link">← Back to Home</a>
+
+  <h1>Merge PDF Files</h1>
+
+  <p>Combine multiple PDF documents into one file quickly and easily.</p>
+
+  <section class="merge-box">
+    <h2>Select PDF Files</h2>
+    <p>Choose two or more PDF files to combine.</p>
+
+    <input
+      type="file"
+      id="pdfFiles"
+      accept="application/pdf,.pdf"
+      multiple
+    >
+
+    <p id="fileCount">No files selected</p>
+
+    <button class="merge-button" id="mergeButton">
+      Merge PDF
+    </button>
+
+    <p id="status" role="status"></p>
+  </section>
+
+  <h2>How to Merge PDF Files</h2>
+  <p>1. Select two or more PDF files.</p>
+  <p>2. Click the Merge PDF button.</p>
+  <p>3. Download your combined PDF.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span id="year"></span> PDFNova. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+
+<script>
+  const fileInput = document.getElementById("pdfFiles");
+  const mergeButton = document.getElementById("mergeButton");
+  const statusText = document.getElementById("status");
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  fileInput.addEventListener("change", () => {
+    const count = fileInput.files.length;
+    document.getElementById("fileCount").textContent =
+      count + (count === 1 ? " PDF selected" : " PDFs selected");
+    statusText.textContent = "";
+  });
+
+  mergeButton.addEventListener("click", async () => {
+    const files = Array.from(fileInput.files);
+
+    if (files.length < 2) {
+      statusText.textContent = "Please select at least two PDF files.";
+      return;
+    }
+
+    if (!window.PDFLib) {
+      statusText.textContent = "PDF library could not load. Please refresh and try again.";
+      return;
+    }
+
+    mergeButton.disabled = true;
+    statusText.textContent = "Merging your PDF files...";
+
+    try {
+      const mergedPdf = await PDFLib.PDFDocument.create();
+
+      for (const file of files) {
+        const bytes = await file.arrayBuffer();
+        const pdf = await PDFLib.PDFDocument.load(bytes);
+        const pages = await mergedPdf.copyPages(
+          pdf,
+          pdf.getPageIndices()
+        );
+
+        pages.forEach(page => mergedPdf.addPage(page));
+      }
+
+      const mergedBytes = await mergedPdf.save();
+      const blob = new Blob([mergedBytes], {
+        type: "application/pdf"
+      });
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "PDFNova-Merged.pdf";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      statusText.textContent = "Your merged PDF is ready!";
+    } catch (error) {
+      console.error(error);
+      statusText.textContent =
+        "Unable to merge these files. Please check that they are valid PDFs.";
+    } finally {
+      mergeButton.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
