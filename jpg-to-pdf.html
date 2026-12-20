@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>JPG to PDF Converter Online Free | PDFNova</title>
+  <meta name="description" content="Convert JPG and PNG images to PDF online for free with PDFNova. Combine multiple images into one PDF document quickly and easily.">
+
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .converter-container {
+      max-width: 760px;
+      margin: 55px auto;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .converter-box {
+      background: white;
+      border: 2px dashed #2563eb;
+      border-radius: 18px;
+      padding: 35px 20px;
+      margin: 25px 0;
+    }
+    .convert-button {
+      background: #2563eb;
+      color: white;
+      border: 0;
+      padding: 14px 28px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 10px;
+    }
+    .convert-button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+    #status {
+      margin: 20px 0;
+      font-weight: 600;
+    }
+    .home-link {
+      display: inline-block;
+      margin-bottom: 25px;
+      color: #2563eb;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">
+      <img src="/favicon.png" alt="PDFNova" width="42" height="42">
+      <span>PDFNova</span>
+    </a>
+    <nav class="main-nav">
+      <a href="/">Home</a>
+    </nav>
+  </div>
+</header>
+
+<main class="converter-container">
+
+  <a href="/" class="home-link">← Back to Home</a>
+
+  <h1>JPG to PDF Converter</h1>
+  <p>Convert multiple JPG and PNG images into one PDF document.</p>
+
+  <section class="converter-box">
+    <h2>Select Images</h2>
+
+    <input
+      type="file"
+      id="imageFiles"
+      accept="image/jpeg,image/png,.jpg,.jpeg,.png"
+      multiple
+    >
+
+    <p id="fileInfo">No images selected</p>
+
+    <button class="convert-button" id="convertButton">
+      Convert to PDF
+    </button>
+
+    <p id="status" role="status"></p>
+  </section>
+
+  <h2>How to Convert JPG to PDF</h2>
+  <p>1. Select your JPG or PNG images.</p>
+  <p>2. Click Convert to PDF.</p>
+  <p>3. Download your new PDF document.</p>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span id="year"></span> PDFNova. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+
+<script>
+  const imageInput = document.getElementById("imageFiles");
+  const convertButton = document.getElementById("convertButton");
+  const statusText = document.getElementById("status");
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  imageInput.addEventListener("change", () => {
+    const count = imageInput.files.length;
+
+    document.getElementById("fileInfo").textContent =
+      count ? count + " image(s) selected" : "No images selected";
+
+    statusText.textContent = "";
+  });
+
+  convertButton.addEventListener("click", async () => {
+    const files = Array.from(imageInput.files);
+
+    if (!files.length) {
+      statusText.textContent = "Please select at least one image.";
+      return;
+    }
+
+    if (!window.PDFLib) {
+      statusText.textContent = "PDF library could not load. Please refresh.";
+      return;
+    }
+
+    convertButton.disabled = true;
+    statusText.textContent = "Creating your PDF...";
+
+    try {
+      const pdf = await PDFLib.PDFDocument.create();
+
+      for (const file of files) {
+        const bytes = await file.arrayBuffer();
+        const type = file.type.toLowerCase();
+
+        let image;
+
+        if (type === "image/jpeg" || /\.jpe?g$/i.test(file.name)) {
+          image = await pdf.embedJpg(bytes);
+        } else if (type === "image/png" || /\.png$/i.test(file.name)) {
+          image = await pdf.embedPng(bytes);
+        } else {
+          throw new Error("Unsupported image format");
+        }
+
+        const dimensions = image.scale(1);
+
+        const page = pdf.addPage([
+          dimensions.width,
+          dimensions.height
+        ]);
+
+        page.drawImage(image, {
+          x: 0,
+          y: 0,
+          width: dimensions.width,
+          height: dimensions.height
+        });
+      }
+
+      const output = await pdf.save();
+
+      const blob = new Blob([output], {
+        type: "application/pdf"
+      });
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "PDFNova-Images.pdf";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+      statusText.textContent = "Success! Your PDF is ready.";
+
+    } catch (error) {
+      console.error(error);
+      statusText.textContent =
+        "Unable to convert images. Please check your image files.";
+    } finally {
+      convertButton.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
