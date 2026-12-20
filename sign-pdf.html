@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sign PDF Online Free | Add Signature to PDF | PDFNova</title>
+  <meta name="description" content="Sign PDF documents online for free with PDFNova. Add your typed signature to PDF files easily and download your signed document.">
+
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="/" class="logo">
+      <img src="/favicon.png" alt="PDFNova Logo" width="42" height="42">
+      <span>PDFNova</span>
+    </a>
+    <a href="/">Home</a>
+  </header>
+
+  <main class="tool-page">
+    <h1>Sign PDF Online</h1>
+    <p>Add your typed signature to your PDF document.</p>
+
+    <label for="pdfFile">Select PDF file:</label>
+    <input type="file" id="pdfFile" accept=".pdf,application/pdf">
+
+    <label for="signature">Type your signature:</label>
+    <input
+      type="text"
+      id="signature"
+      placeholder="Enter your full name"
+      maxlength="100"
+      style="display:block;width:100%;max-width:400px;padding:12px;margin:12px 0;"
+    >
+
+    <label for="position">Signature position:</label>
+    <select id="position">
+      <option value="left">Bottom Left</option>
+      <option value="center">Bottom Center</option>
+      <option value="right">Bottom Right</option>
+    </select>
+
+    <button id="signButton">Sign PDF</button>
+
+    <p id="status" role="status"></p>
+    <p><small>This tool adds a typed signature. It does not create a verified digital certificate signature.</small></p>
+  </main>
+
+  <footer>
+    <p>© 2026 PDFNova. All rights reserved.</p>
+    <a href="/">Home</a>
+  </footer>
+
+  <script>
+    const fileInput = document.getElementById("pdfFile");
+    const signatureInput = document.getElementById("signature");
+    const positionInput = document.getElementById("position");
+    const button = document.getElementById("signButton");
+    const status = document.getElementById("status");
+
+    button.addEventListener("click", async () => {
+      const file = fileInput.files[0];
+      const signature = signatureInput.value.trim();
+
+      if (!file) {
+        status.textContent = "Please select a PDF file.";
+        return;
+      }
+
+      if (!signature) {
+        status.textContent = "Please enter your signature.";
+        return;
+      }
+
+      try {
+        button.disabled = true;
+        status.textContent = "Adding your signature...";
+
+        const bytes = await file.arrayBuffer();
+        const pdfDoc = await PDFLib.PDFDocument.load(bytes);
+        const font = await pdfDoc.embedFont(PDFLib.StandardFonts.HelveticaOblique);
+        const pages = pdfDoc.getPages();
+
+        pages.forEach(page => {
+          const { width } = page.getSize();
+          const fontSize = 18;
+          const textWidth = font.widthOfTextAtSize(signature, fontSize);
+
+          let x = 30;
+
+          if (positionInput.value === "center") {
+            x = (width - textWidth) / 2;
+          } else if (positionInput.value === "right") {
+            x = width - textWidth - 30;
+          }
+
+          page.drawText(signature, {
+            x: Math.max(10, x),
+            y: 45,
+            size: fontSize,
+            font,
+            color: PDFLib.rgb(0.05, 0.15, 0.45)
+          });
+        });
+
+        const result = await pdfDoc.save();
+        const blob = new Blob([result], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "PDFNova-Signed.pdf";
+        link.click();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        status.textContent = "Success! Your signed PDF has been downloaded.";
+
+      } catch (error) {
+        console.error(error);
+        status.textContent = "Could not sign this PDF. Please try another file.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
