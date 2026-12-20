@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Add Watermark to PDF Online Free | PDFNova</title>
+<meta name="description" content="Add text watermarks to PDF files online for free with PDFNova. Protect your documents by adding custom watermark text to every page and download your updated PDF easily.">
+
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="styles.css">
+
+<style>
+.watermark-container {
+  max-width:760px;
+  margin:55px auto;
+  padding:30px 20px;
+  text-align:center;
+}
+.watermark-box {
+  background:white;
+  border:2px dashed #2563eb;
+  border-radius:18px;
+  padding:35px 20px;
+  margin:25px 0;
+}
+.watermark-box input {
+  padding:12px;
+  max-width:90%;
+  margin:10px;
+}
+.watermark-button {
+  background:#2563eb;
+  color:white;
+  border:0;
+  padding:14px 28px;
+  border-radius:9px;
+  cursor:pointer;
+  font-size:16px;
+  margin:10px;
+}
+.watermark-button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+#status {
+  margin:20px 0;
+  font-weight:600;
+}
+.home-link {
+  display:inline-block;
+  margin-bottom:25px;
+  color:#2563eb;
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">
+      <img src="/favicon.png" alt="PDFNova" width="42" height="42">
+      <span>PDFNova</span>
+    </a>
+    <nav class="main-nav">
+      <a href="/">Home</a>
+    </nav>
+  </div>
+</header>
+
+<main class="watermark-container">
+
+<a href="/" class="home-link">← Back to Home</a>
+
+<h1>Add Watermark to PDF</h1>
+<p>Add your own custom text watermark to every page of your PDF.</p>
+
+<section class="watermark-box">
+
+<h2>Select PDF File</h2>
+
+<input type="file" id="pdfFile" accept="application/pdf,.pdf">
+
+<p id="fileInfo">No PDF selected</p>
+
+<h3>Watermark Text</h3>
+
+<input
+  type="text"
+  id="watermarkText"
+  placeholder="Enter watermark text"
+  maxlength="80"
+>
+
+<br>
+
+<button class="watermark-button" id="watermarkButton">
+Add Watermark
+</button>
+
+<p id="status" role="status"></p>
+
+</section>
+
+<h2>How to Add a Watermark</h2>
+<p>1. Upload your PDF document.</p>
+<p>2. Enter your watermark text.</p>
+<p>3. Click Add Watermark and download your PDF.</p>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span id="year"></span> PDFNova. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+
+<script>
+const fileInput = document.getElementById("pdfFile");
+const watermarkButton = document.getElementById("watermarkButton");
+const statusText = document.getElementById("status");
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+fileInput.addEventListener("change", () => {
+  const file = fileInput.files[0];
+
+  document.getElementById("fileInfo").textContent =
+  file ? file.name : "No PDF selected";
+
+  statusText.textContent = "";
+});
+
+watermarkButton.addEventListener("click", async () => {
+  const file = fileInput.files[0];
+  const text = document.getElementById("watermarkText").value.trim();
+
+  if (!file) {
+    statusText.textContent = "Please select a PDF file first.";
+    return;
+  }
+
+  if (!text) {
+    statusText.textContent = "Please enter watermark text.";
+    return;
+  }
+
+  if (!window.PDFLib) {
+    statusText.textContent = "PDF library could not load. Please refresh.";
+    return;
+  }
+
+  watermarkButton.disabled = true;
+  statusText.textContent = "Adding watermark...";
+
+  try {
+    const bytes = await file.arrayBuffer();
+    const pdf = await PDFLib.PDFDocument.load(bytes);
+
+    const font = await pdf.embedFont(PDFLib.StandardFonts.Helvetica);
+    const pages = pdf.getPages();
+
+    pages.forEach(page => {
+      const { width, height } = page.getSize();
+
+      const fontSize = Math.min(
+        48,
+        Math.max(20, width * 0.06)
+      );
+
+      const textWidth = font.widthOfTextAtSize(text, fontSize);
+
+      page.drawText(text, {
+        x: Math.max(10, (width - textWidth) / 2),
+        y: height / 2,
+        size: fontSize,
+        font: font,
+        color: PDFLib.rgb(0.65, 0.65, 0.65),
+        opacity: 0.35,
+        rotate: PDFLib.degrees(45)
+      });
+    });
+
+    const output = await pdf.save();
+
+    const blob = new Blob([output], {
+      type: "application/pdf"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "PDFNova-Watermarked.pdf";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+    statusText.textContent = "Success! Your watermarked PDF is ready.";
+
+  } catch (error) {
+    console.error(error);
+    statusText.textContent =
+      "Unable to add watermark. Please check your PDF file.";
+  } finally {
+    watermarkButton.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
