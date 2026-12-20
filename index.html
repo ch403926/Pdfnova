@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="PDFNova is your free online PDF toolkit. Merge, split, rotate and convert PDF files easily and securely.">
+  <title>PDFNova - Free Online PDF Tools</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-container">
+    <a class="logo" href="#">
+      <span class="logo-icon">P</span>
+      <span>PDF<span class="logo-blue">Nova</span></span>
+    </a>
+    <nav>
+      <a href="#tools">PDF Tools</a>
+      <a href="#about">About</a>
+    </nav>
+    <a href="#tools" class="nav-button">Get Started</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="hero-tag">✦ YOUR FREE PDF TOOLKIT</span>
+      <h1>Make PDF Work <span>Simple.</span></h1>
+      <p>Everything you need to manage PDF files in one place. Merge, split, convert and organize your documents with ease.</p>
+      <a class="primary-button" href="#tools">Explore PDF Tools <span>→</span></a>
+      <div class="hero-features">
+        <span>✓ Free to use</span>
+        <span>✓ Easy to use</span>
+        <span>✓ Browser-based processing</span>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="document-card">
+          <div class="document-icon">PDF</div>
+          <div class="document-lines"><i></i><i></i><i></i></div>
+          <span class="document-label">Your documents, simplified</span>
+        </div>
+        <div class="floating-icon floating-one">↗</div>
+        <div class="floating-icon floating-two">✦</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tools-section" id="tools">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">PDF TOOLBOX</span>
+        <h2>All the tools you need</h2>
+        <p>Choose a tool and get started in seconds.</p>
+      </div>
+
+      <div class="tools-grid">
+        <button class="tool-card" type="button" data-tool="merge">
+          <span class="tool-icon purple">▤</span>
+          <span class="tool-name">Merge PDF</span>
+          <span class="tool-description">Combine multiple PDF files into one document.</span>
+          <span class="tool-link">Use tool →</span>
+        </button>
+
+        <button class="tool-card" type="button" data-tool="split">
+          <span class="tool-icon orange">✂</span>
+          <span class="tool-name">Split PDF</span>
+          <span class="tool-description">Separate PDF pages into individual files.</span>
+          <span class="tool-link">Use tool →</span>
+        </button>
+
+        <button class="tool-card" type="button" data-tool="rotate">
+          <span class="tool-icon blue">↻</span>
+          <span class="tool-name">Rotate PDF</span>
+          <span class="tool-description">Rotate PDF pages to the correct direction.</span>
+          <span class="tool-link">Use tool →</span>
+        </button>
+
+        <button class="tool-card" type="button" data-tool="images">
+          <span class="tool-icon green">▧</span>
+          <span class="tool-name">JPG to PDF</span>
+          <span class="tool-description">Convert JPG and PNG images into a PDF.</span>
+          <span class="tool-link">Use tool →</span>
+        </button>
+
+        <button class="tool-card" type="button" data-tool="pdf-images">
+          <span class="tool-icon pink">▣</span>
+          <span class="tool-name">PDF to JPG</span>
+          <span class="tool-description">Turn PDF pages into downloadable images.</span>
+          <span class="tool-link">Use tool →</span>
+        </button>
+
+        <button class="tool-card" type="button" data-tool="watermark">
+          <span class="tool-icon yellow">✎</span>
+          <span class="tool-name">Add Watermark</span>
+          <span class="tool-description">Add custom text watermarks to PDF pages.</span>
+          <span class="tool-link">Use tool →</span>
+        </button>
+
+        <button class="tool-card" type="button" data-tool="page-numbers">
+          <span class="tool-icon cyan">№</span>
+          <span class="tool-name">Page Numbers</span>
+          <span class="tool-description">Add page numbers to your PDF documents.</span>
+          <span class="tool-link">Use tool →</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy-section" id="about">
+    <div class="container privacy-content">
+      <div class="privacy-icon">🔒</div>
+      <div>
+        <h2>Your files, your privacy</h2>
+        <p>PDFNova is designed to process your documents directly in your browser. Your files are not intentionally uploaded to a PDFNova server.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bottom-cta">
+    <div class="container">
+      <h2>Ready to simplify your PDFs?</h2>
+      <p>Choose a tool and make your document work easier.</p>
+      <a href="#tools" class="primary-button">Explore All Tools →</a>
+    </div>
+  </section>
+</main>
+
+<div id="tool-message" role="status" aria-live="polite"></div>
+
+<footer class="site-footer">
+  <div class="container footer-content">
+    <a class="logo footer-logo" href="#">
+      <span class="logo-icon">P</span>
+      <span>PDF<span class="logo-blue">Nova</span></span>
+    </a>
+    <p>Simple PDF tools for everyone.</p>
+    <p>© <span id="year">2026</span> PDFNova. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
