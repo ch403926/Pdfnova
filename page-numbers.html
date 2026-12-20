@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Add Page Numbers to PDF Online Free | PDFNova</title>
+
+  <meta name="description" content="Add page numbers to PDF files online for free with PDFNova. Number every page automatically and download your organized PDF document without installing software.">
+
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="/" class="logo">
+      <img src="/favicon.png" alt="PDFNova Logo" width="42" height="42">
+      <span>PDFNova</span>
+    </a>
+    <a href="/">Home</a>
+  </header>
+
+  <main class="tool-page">
+    <h1>Add Page Numbers to PDF</h1>
+    <p>Upload your PDF and automatically add page numbers to every page.</p>
+
+    <input type="file" id="pdfFile" accept=".pdf,application/pdf">
+
+    <label for="position">Number position:</label>
+    <select id="position">
+      <option value="center">Bottom Center</option>
+      <option value="left">Bottom Left</option>
+      <option value="right">Bottom Right</option>
+    </select>
+
+    <button id="addNumbers">Add Page Numbers</button>
+
+    <p id="status" role="status"></p>
+  </main>
+
+  <footer>
+    <p>© 2026 PDFNova. All rights reserved.</p>
+    <a href="/">Home</a>
+  </footer>
+
+  <script>
+    const fileInput = document.getElementById("pdfFile");
+    const positionInput = document.getElementById("position");
+    const button = document.getElementById("addNumbers");
+    const status = document.getElementById("status");
+
+    button.addEventListener("click", async () => {
+      const file = fileInput.files[0];
+
+      if (!file) {
+        status.textContent = "Please select a PDF file first.";
+        return;
+      }
+
+      try {
+        button.disabled = true;
+        status.textContent = "Adding page numbers...";
+
+        const bytes = await file.arrayBuffer();
+        const pdfDoc = await PDFLib.PDFDocument.load(bytes);
+        const pages = pdfDoc.getPages();
+        const font = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+
+        pages.forEach((page, index) => {
+          const { width } = page.getSize();
+          const number = String(index + 1);
+          const fontSize = 12;
+          const textWidth = font.widthOfTextAtSize(number, fontSize);
+
+          let x;
+
+          if (positionInput.value === "left") {
+            x = 30;
+          } else if (positionInput.value === "right") {
+            x = width - textWidth - 30;
+          } else {
+            x = (width - textWidth) / 2;
+          }
+
+          page.drawText(number, {
+            x,
+            y: 20,
+            size: fontSize,
+            font,
+            color: PDFLib.rgb(0.25, 0.25, 0.25)
+          });
+        });
+
+        const result = await pdfDoc.save();
+        const blob = new Blob([result], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "PDFNova-Numbered.pdf";
+        link.click();
+
+        URL.revokeObjectURL(url);
+        status.textContent = "Success! Your numbered PDF has been downloaded.";
+
+      } catch (error) {
+        status.textContent = "Error: Could not process this PDF. Please try another file.";
+        console.error(error);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
