@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PDF to JPG Converter Online Free | PDFNova</title>
+<meta name="description" content="Convert PDF pages to high-quality JPG images online for free with PDFNova. Easily turn your PDF documents into downloadable images without installing software.">
+
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="styles.css">
+
+<style>
+.converter-container {
+  max-width:760px;
+  margin:55px auto;
+  padding:30px 20px;
+  text-align:center;
+}
+.converter-box {
+  background:white;
+  border:2px dashed #2563eb;
+  border-radius:18px;
+  padding:35px 20px;
+  margin:25px 0;
+}
+.convert-button {
+  background:#2563eb;
+  color:white;
+  border:0;
+  padding:14px 28px;
+  border-radius:9px;
+  cursor:pointer;
+  font-size:16px;
+  margin:10px;
+}
+.convert-button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+#status {
+  margin:20px 0;
+  font-weight:600;
+}
+.home-link {
+  display:inline-block;
+  margin-bottom:25px;
+  color:#2563eb;
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">
+      <img src="/favicon.png" alt="PDFNova" width="42" height="42">
+      <span>PDFNova</span>
+    </a>
+    <nav class="main-nav">
+      <a href="/">Home</a>
+    </nav>
+  </div>
+</header>
+
+<main class="converter-container">
+
+<a href="/" class="home-link">← Back to Home</a>
+
+<h1>PDF to JPG Converter</h1>
+<p>Convert every page of your PDF into a downloadable JPG image.</p>
+
+<section class="converter-box">
+  <h2>Select PDF File</h2>
+
+  <input type="file" id="pdfFile" accept="application/pdf,.pdf">
+
+  <p id="fileInfo">No PDF selected</p>
+
+  <button class="convert-button" id="convertButton">
+    Convert to JPG
+  </button>
+
+  <p id="status" role="status"></p>
+</section>
+
+<h2>How to Convert PDF to JPG</h2>
+<p>1. Upload your PDF document.</p>
+<p>2. Click Convert to JPG.</p>
+<p>3. Download all page images in a ZIP file.</p>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span id="year"></span> PDFNova. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+const fileInput = document.getElementById("pdfFile");
+const convertButton = document.getElementById("convertButton");
+const statusText = document.getElementById("status");
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+fileInput.addEventListener("change", () => {
+  const file = fileInput.files[0];
+  document.getElementById("fileInfo").textContent =
+  file ? file.name : "No PDF selected";
+  statusText.textContent = "";
+});
+
+convertButton.addEventListener("click", async () => {
+  const file = fileInput.files[0];
+
+  if (!file) {
+    statusText.textContent = "Please select a PDF file first.";
+    return;
+  }
+
+  if (!window.pdfjsLib || !window.JSZip) {
+    statusText.textContent = "Required library could not load. Refresh the page.";
+    return;
+  }
+
+  convertButton.disabled = true;
+  statusText.textContent = "Converting PDF pages to JPG...";
+
+  try {
+    const data = new Uint8Array(await file.arrayBuffer());
+
+    const pdf = await pdfjsLib.getDocument({
+      data: data
+    }).promise;
+
+    const zip = new JSZip();
+
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+      statusText.textContent =
+        "Converting page " + pageNumber + " of " + pdf.numPages + "...";
+
+      const page = await pdf.getPage(pageNumber);
+      const viewport = page.getViewport({ scale: 1.5 });
+
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+
+      await page.render({
+        canvasContext: context,
+        viewport: viewport
+      }).promise;
+
+      const blob = await new Promise(resolve => {
+        canvas.toBlob(resolve, "image/jpeg", 0.90);
+      });
+
+      if (!blob) {
+        throw new Error("Image creation failed");
+      }
+
+      zip.file(
+        "Page-" + pageNumber + ".jpg",
+        blob
+      );
+
+      canvas.width = 0;
+      canvas.height = 0;
+    }
+
+    statusText.textContent = "Preparing ZIP download...";
+
+    const zipBlob = await zip.generateAsync({
+      type: "blob"
+    });
+
+    const url = URL.createObjectURL(zipBlob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "PDFNova-JPG-Images.zip";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+    statusText.textContent =
+      "Success! " + pdf.numPages + " JPG images are ready.";
+
+  } catch (error) {
+    console.error(error);
+    statusText.textContent =
+      "Unable to convert this PDF. Please check your file.";
+  } finally {
+    convertButton.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
