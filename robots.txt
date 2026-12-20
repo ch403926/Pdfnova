@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pdfnova-cuh.pages.dev/sitemap.xml
