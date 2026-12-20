@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free online PDF tools. Merge, split, rotate, convert images to PDF and export PDF pages to images.">
+<title>PDFNova — Free Online PDF Tools</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="#"><span class="mark">P</span> PDF<span>Nova</span></a><nav><a href="#tools">All tools</a><a href="#privacy">Privacy</a><a href="#about">About</a></nav></header>
+<main>
+<section class="hero"><div class="eyebrow">SIMPLE • FAST • PRIVATE</div><h1>Everything you need to<br><em>work with PDFs.</em></h1><p>Useful PDF tools that run right in your browser. No account needed.</p><a class="primary" href="#tools">Explore PDF tools <b>→</b></a><div class="privacy-note">🔒 Your files are processed on your device in this starter version.</div></section>
+<section class="tools-section" id="tools"><div class="section-head"><div><div class="eyebrow">PDF TOOLKIT</div><h2>Choose a tool</h2></div><input id="search" type="search" placeholder="Search tools…"></div><div class="grid" id="toolGrid">
+<article class="tool" data-name="merge combine join pdf"><div class="ico">＋</div><h3>Merge PDF</h3><p>Combine multiple PDF files into one.</p><button data-tool="merge">Open tool</button></article>
+<article class="tool" data-name="split extract pages pdf"><div class="ico">✂</div><h3>Split PDF</h3><p>Extract a page range into a new PDF.</p><button data-tool="split">Open tool</button></article>
+<article class="tool" data-name="rotate pdf"><div class="ico">↻</div><h3>Rotate PDF</h3><p>Rotate every page by 90 degrees.</p><button data-tool="rotate">Open tool</button></article>
+<article class="tool" data-name="jpg image to pdf convert"><div class="ico">▧</div><h3>JPG to PDF</h3><p>Turn images into a single PDF.</p><button data-tool="image">Open tool</button></article>
+<article class="tool" data-name="pdf to jpg image export"><div class="ico">▣</div><h3>PDF to JPG</h3><p>Export PDF pages as images.</p><button data-tool="export">Open tool</button></article>
+<article class="tool" data-name="watermark pdf"><div class="ico">◈</div><h3>Add watermark</h3><p>Stamp text across PDF pages.</p><button data-tool="watermark">Open tool</button></article>
+<article class="tool" data-name="page numbers pdf"><div class="ico">№</div><h3>Page numbers</h3><p>Add simple page numbers.</p><button data-tool="numbers">Open tool</button></article>
+</div></section>
+<section class="workspace" id="workspace" hidden><div class="work-head"><div><div class="eyebrow">PDF WORKSPACE</div><h2 id="workTitle">Choose a tool</h2></div><button class="ghost" id="close">Close ✕</button></div><p id="workDesc"></p><div class="controls" id="controls"></div><div id="status" role="status"></div></section>
+<section class="info" id="privacy"><h2>Privacy comes first</h2><p>In this starter release, supported operations run locally in your browser. Your selected files are not intentionally uploaded to a PDFNova server. Avoid using any online tool for highly confidential documents unless you have reviewed its implementation and privacy practices.</p></section>
+<section class="info" id="about"><h2>About PDFNova</h2><p>PDFNova is being built as a simple collection of browser-based PDF utilities. More tools will be added after testing their quality, security and compatibility.</p></section>
+</main><footer>© <span id="year"></span> PDFNova · Free PDF tools for everyday work</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="app.js"></script>
+</body></html>
