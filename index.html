@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PDFNova - Free Online PDF Tools</title>
+
+  <meta name="description" content="PDFNova offers free online PDF tools to merge, split, compress, convert, rotate, organize, sign and manage PDF files. Easy to use on mobile and desktop.">
+
+  <!-- Google Search Console Verification -->
+  <meta name="google-site-verification" content="guLS0MrrLsYPmN1Egw07VK-QJL58_KPlT5n-Cfq1X7k">
+
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pdfnova-cuh.pages.dev/">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #202938;
+      background: #f7f9fc;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid #e5eaf1;
+      padding: 15px 20px;
+    }
+
+    .header-inner {
+      max-width: 1150px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      color: #155eef;
+      font-size: 27px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    nav a {
+      color: #155eef;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav a:hover,
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 65px 20px;
+      background: linear-gradient(135deg, #eaf2ff, #fff);
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      margin: 0 0 15px;
+      color: #172b4d;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 25px;
+      color: #526174;
+      font-size: 17px;
+    }
+
+    .main-button {
+      display: inline-block;
+      background: #155eef;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .main-button:hover {
+      background: #0847c7;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 45px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-title h2 {
+      color: #172b4d;
+      font-size: 29px;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: #64748b;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .tool-card {
+      display: block;
+      background: white;
+      padding: 25px 20px;
+      border: 1px solid #e5eaf1;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #202938;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.09);
+    }
+
+    .tool-icon {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .tool-card h3 {
+      color: #155eef;
+      margin: 5px 0 8px;
+      font-size: 19px;
+    }
+
+    .tool-card p {
+      color: #64748b;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .about-section {
+      background: white;
+      border-top: 1px solid #e5eaf1;
+      padding: 45px 20px;
+    }
+
+    .about-inner {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .about-inner h2 {
+      color: #172b4d;
+      font-size: 27px;
+    }
+
+    .about-inner h3 {
+      color: #155eef;
+      margin-top: 25px;
+    }
+
+    .about-inner p,
+    .about-inner li {
+      color: #526174;
+    }
+
+    footer {
+      display: block !important;
+      background: white !important;
+      color: #202938 !important;
+      border-top: 1px solid #dfe5ed;
+      padding: 35px 20px 20px;
+    }
+
+    .footer-inner {
+      max-width: 1150px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 25px;
+    }
+
+    footer h3 {
+      color: #172b4d !important;
+      margin-top: 0;
+    }
+
+    footer p {
+      color: #526174 !important;
+    }
+
+    footer a {
+      display: block;
+      color: #155eef !important;
+      text-decoration: none;
+      margin: 8px 0;
+    }
+
+    .copyright {
+      text-align: center;
+      border-top: 1px solid #e5eaf1;
+      margin-top: 25px;
+      padding-top: 18px;
+      color: #64748b !important;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 29px;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      .container {
+        padding: 35px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="/">PDFNova</a>
+
+      <nav>
+        <a href="/">Home</a>
+        <a href="#tools">PDF Tools</a>
+        <a href="/about.html">About Us</a>
+        <a href="/contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Free Online PDF Tools</h1>
+
+    <p>
+      Make your PDF tasks easier with PDFNova.
+      Merge, split, convert, compress and organize
+      your PDF documents online.
+    </p>
+
+    <a href="#tools" class="main-button">Explore PDF Tools</a>
+  </section>
+
+  <main>
+    <section class="container" id="tools">
+
+      <div class="section-title">
+        <h2>All PDF Tools</h2>
+        <p>Choose a tool and get started with your PDF document.</p>
+      </div>
+
+      <div class="tools-grid">
+
+        <a class="tool-card" href="/merge-pdf.html">
+          <div class="tool-icon">📑</div>
+          <h3>Merge PDF</h3>
+          <p>Combine multiple PDF files into one document.</p>
+        </a>
+
+        <a class="tool-card" href="/split-pdf.html">
+          <div class="tool-icon">✂️</div>
+          <h3>Split PDF</h3>
+          <p>Separate PDF pages into individual files.</p>
+        </a>
+
+        <a class="tool-card" href="/rotate-pdf.html">
+          <div class="tool-icon">🔄</div>
+          <h3>Rotate PDF</h3>
+          <p>Rotate PDF pages to the correct direction.</p>
+        </a>
+
+        <a class="tool-card" href="/jpg-to-pdf.html">
+          <div class="tool-icon">🖼️</div>
+          <h3>JPG to PDF</h3>
+          <p>Convert your JPG images into a PDF file.</p>
+        </a>
+
+        <a class="tool-card" href="/pdf-to-images.html">
+          <div class="tool-icon">📷</div>
+          <h3>PDF to Images</h3>
+          <p>Convert PDF pages into image files.</p>
+        </a>
+
+        <a class="tool-card" href="/watermark.html">
+          <div class="tool-icon">💧</div>
+          <h3>Add Watermark</h3>
+          <p>Add a watermark to your PDF documents.</p>
+        </a>
+
+        <a class="tool-card" href="/page-numbers.html">
+          <div class="tool-icon">🔢</div>
+          <h3>Page Numbers</h3>
+          <p>Add page numbers to your PDF files.</p>
+        </a>
+
+        <a class="tool-card" href="/compress-pdf.html">
+          <div class="tool-icon">📦</div>
+          <h3>Compress PDF</h3>
+          <p>Try to reduce the size of your PDF file.</p>
+        </a>
+
+        <a class="tool-card" href="/organize-pdf.html">
+          <div class="tool-icon">📂</div>
+          <h3>Organize PDF</h3>
+          <p>Rearrange and manage your PDF pages.</p>
+        </a>
+
+        <a class="tool-card" href="/sign-pdf.html">
+          <div class="tool-icon">✍️</div>
+          <h3>Sign PDF</h3>
+          <p>Add a visual signature to your PDF document.</p>
+        </a>
+
+        <a class="tool-card" href="/protect-pdf.html">
+          <div class="tool-icon">🔒</div>
+          <h3>Protect PDF</h3>
+          <p>Use available PDF protection features.</p>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="about-section">
+      <div class="about-inner">
+
+        <h2>About PDFNova</h2>
+
+        <p>
+          PDFNova is an online platform offering convenient
+          PDF tools for everyday document tasks. Use our
+          collection to combine files, separate pages,
+          convert images and organize PDF documents.
+        </p>
+
+        <h3>Why Use PDFNova?</h3>
+
+        <ul>
+          <li>Simple tools with easy-to-follow instructions.</li>
+          <li>No software installation required.</li>
+          <li>Works in modern desktop and mobile browsers.</li>
+          <li>Multiple useful PDF tasks available in one place.</li>
+        </ul>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+
+      <div>
+        <h3>PDFNova</h3>
+        <p>
+          Simple and convenient online PDF tools
+          for everyday document tasks.
+        </p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <a href="/">Home</a>
+        <a href="/about.html">About Us</a>
+        <a href="/contact.html">Contact Us</a>
+      </div>
+
+      <div>
+        <h3>Policies</h3>
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms &amp; Conditions</a>
+        <a href="/disclaimer.html">Disclaimer</a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © <span id="currentYear"></span> PDFNova. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
