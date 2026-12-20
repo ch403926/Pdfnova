@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rotate PDF Pages Online Free | PDFNova</title>
+  <meta name="description" content="Rotate PDF pages online for free with PDFNova. Easily fix sideways or upside-down PDF pages and download your corrected document without installing software.">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .rotate-container {
+      max-width: 760px;
+      margin: 55px auto;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .rotate-box {
+      background: white;
+      border: 2px dashed #2563eb;
+      border-radius: 18px;
+      padding: 35px 20px;
+      margin: 25px 0;
+    }
+    .rotate-button {
+      background: #2563eb;
+      color: white;
+      border: 0;
+      padding: 13px 25px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 8px;
+    }
+    .rotate-button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+    #status {
+      margin: 20px 0;
+      font-weight: 600;
+    }
+    .home-link {
+      display: inline-block;
+      margin-bottom: 25px;
+      color: #2563eb;
+    }
+    select {
+      padding: 10px;
+      margin: 12px;
+      border-radius: 7px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">
+      <img src="/favicon.png" alt="PDFNova" width="42" height="42">
+      <span>PDFNova</span>
+    </a>
+    <nav class="main-nav">
+      <a href="/">Home</a>
+    </nav>
+  </div>
+</header>
+
+<main class="rotate-container">
+
+  <a href="/" class="home-link">← Back to Home</a>
+
+  <h1>Rotate PDF Pages</h1>
+  <p>Rotate all pages of your PDF document to the correct direction.</p>
+
+  <section class="rotate-box">
+    <h2>Select PDF File</h2>
+
+    <input
+      type="file"
+      id="pdfFile"
+      accept="application/pdf,.pdf"
+    >
+
+    <p id="fileInfo">No PDF selected</p>
+
+    <h3>Choose Rotation</h3>
+
+    <select id="rotation">
+      <option value="90">Rotate 90° Clockwise</option>
+      <option value="180">Rotate 180°</option>
+      <option value="270">Rotate 270° Clockwise</option>
+    </select>
+
+    <br>
+
+    <button class="rotate-button" id="rotateButton">
+      Rotate PDF
+    </button>
+
+    <p id="status" role="status"></p>
+  </section>
+
+  <h2>How to Rotate PDF</h2>
+  <p>1. Upload your PDF document.</p>
+  <p>2. Select the rotation angle.</p>
+  <p>3. Click Rotate PDF and download your file.</p>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span id="year"></span> PDFNova. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+
+<script>
+  const fileInput = document.getElementById("pdfFile");
+  const rotateButton = document.getElementById("rotateButton");
+  const statusText = document.getElementById("status");
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files[0];
+
+    document.getElementById("fileInfo").textContent =
+      file ? file.name : "No PDF selected";
+
+    statusText.textContent = "";
+  });
+
+  rotateButton.addEventListener("click", async () => {
+    const file = fileInput.files[0];
+
+    if (!file) {
+      statusText.textContent = "Please select a PDF file first.";
+      return;
+    }
+
+    if (!window.PDFLib) {
+      statusText.textContent = "PDF library could not load. Please refresh.";
+      return;
+    }
+
+    rotateButton.disabled = true;
+    statusText.textContent = "Rotating PDF pages...";
+
+    try {
+      const bytes = await file.arrayBuffer();
+
+      const pdf = await PDFLib.PDFDocument.load(bytes);
+
+      const angle = Number(
+        document.getElementById("rotation").value
+      );
+
+      pdf.getPages().forEach(page => {
+        const currentAngle = page.getRotation().angle;
+        page.setRotation(
+          PDFLib.degrees((currentAngle + angle) % 360)
+        );
+      });
+
+      const output = await pdf.save();
+
+      const blob = new Blob([output], {
+        type: "application/pdf"
+      });
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "PDFNova-Rotated.pdf";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+      statusText.textContent = "Success! Your rotated PDF is ready.";
+
+    } catch (error) {
+      console.error(error);
+      statusText.textContent =
+        "Unable to rotate this PDF. Please check your file.";
+    } finally {
+      rotateButton.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
